@@ -1,0 +1,185 @@
+@charset "UTF-8";/* === Base Setup === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0b0f2a, #141a36, #0d1023);
+  color: #fff;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 5px 0 15px rgba(0, 255, 255, 0.1);
+}
+
+/* === Animated Logo === */
+.logo-container {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  margin: 20px 0 40px;
+}
+
+/* Logo base styling */
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  display: inline-block;
+  white-space: nowrap;
+  animation: moveLogoRight 6s linear infinite;
+}
+
+/* Animated gradient text for each letter */
+.logo span {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff0054, #ff5400, #ffbd00, #00bbf9, #9b5de5, #ff0054);
+  background-size: 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: scrollLeftToRight 3s linear infinite;
+}
+
+/* Letter-by-letter delay for wave-like animation */
+.l1 { animation-delay: 0s; }
+.l2 { animation-delay: 0.15s; }
+.l3 { animation-delay: 0.3s; }
+.l4 { animation-delay: 0.45s; }
+.l5 { animation-delay: 0.6s; }
+
+/* Gradient movement (left → right) */
+@keyframes scrollLeftToRight {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Logo slides across sidebar (left → right) */
+@keyframes moveLogoRight {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* === Sidebar Menu === */
+.menu {
+  list-style: none;
+  width: 100%;
+}
+
+.menu li {
+  margin: 15px 0;
+}
+
+.menu a {
+  color: #bbb;
+  text-decoration: none;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  color: #fff;
+  box-shadow: 0 0 15px #00ffff, 0 0 25px #ff007f;
+}
+
+/* === Main Content === */
+.main-content {
+  flex: 1;
+  padding: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.intro {
+  max-width: 600px;
+}
+
+.intro h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.intro .name {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+.intro h3 {
+  font-size: 1.5rem;
+  color: #ff007f;
+  margin-bottom: 20px;
+}
+
+.intro p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #bbb;
+  margin-bottom: 30px;
+}
+
+/* === Button === */
+.btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75px;
+  width: 50px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: 0.5s;
+}
+
+.btn:hover::before {
+  left: 125%;
+}
+
+.btn:hover {
+  box-shadow: 0 0 25px #00ffff, 0 0 45px #ff007f;
+  transform: scale(1.05);
+}
+
+/* === Profile Image === */
+.profile-pic img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 25px #00ffff, 0 0 45px #ff007f;
+}

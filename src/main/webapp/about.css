@@ -1,0 +1,229 @@
+/* === Base Setup === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0b0f2a, #141a36, #0d1023);
+  color: #fff;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 5px 0 15px rgba(0, 255, 255, 0.1);
+}
+
+/* === Animated Logo === */
+.logo-container {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  margin: 20px 0 40px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  display: inline-block;
+  white-space: nowrap;
+  animation: moveLogoRight 6s linear infinite;
+}
+
+.logo span {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff0054, #ff5400, #ffbd00, #00bbf9, #9b5de5, #ff0054);
+  background-size: 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: scrollLeftToRight 3s linear infinite;
+}
+
+.l1 { animation-delay: 0s; }
+.l2 { animation-delay: 0.15s; }
+.l3 { animation-delay: 0.3s; }
+.l4 { animation-delay: 0.45s; }
+.l5 { animation-delay: 0.6s; }
+
+@keyframes scrollLeftToRight {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes moveLogoRight {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* === Sidebar Menu === */
+.menu {
+  list-style: none;
+  width: 100%;
+}
+
+.menu li {
+  margin: 15px 0;
+}
+
+.menu a {
+  color: #bbb;
+  text-decoration: none;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  color: #fff;
+  box-shadow: 0 0 15px #00ffff, 0 0 25px #ff007f;
+}
+
+/* === Content Area === */
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+  max-width: 800px;
+  line-height: 1.8;
+}
+
+.card h1 {
+  font-size: 2.5rem;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  color: #ff007f;
+  margin-bottom: 20px;
+}
+
+.card p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* === Info Section === */
+.info {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+/* === Button === */
+.btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75px;
+  width: 50px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: 0.5s;
+}
+
+.btn:hover::before {
+  left: 125%;
+}
+
+.btn:hover {
+  box-shadow: 0 0 25px #00ffff, 0 0 45px #ff007f;
+  transform: scale(1.05);
+}
+
+/* === Skills Section === */
+.skills .skill {
+  margin: 15px 0;
+}
+
+.bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  height: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  animation: fillGrow 2s ease-out forwards;
+}
+
+.html { width: 95%; }
+.css { width: 90%; }
+.java { width: 85%; }
+.js { width: 80%; }
+
+@keyframes fillGrow {
+  from { width: 0; }
+  to { width: inherit; }
+}
+
+/* === Education Section === */
+.education {
+  margin-top: 30px;
+}
+
+.edu-item {
+  margin-bottom: 15px;
+}
+
+.edu-item h4 {
+  color: #00ffff;
+}
+
+.edu-item h3 {
+  color: #ff007f;
+}

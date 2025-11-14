@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Amarasimhareddy</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css" />
+
+  <style>
+    /* Popup */
+    #popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+    }
+
+    .popup-box {
+      background: white;
+      width: 350px;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .tick {
+      font-size: 50px;
+      color: #1fa31f;
+      font-weight: bold;
+    }
+
+    .ok-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-container">
+      <h2 class="logo">
+        <span class="l1">A</span>
+        <span class="l2">m</span>
+        <span class="l3">a</span>
+        <span class="l4">r</span>
+        <span class="l5">a</span>
+      </h2>
+    </div>
+
+    <ul class="menu">
+      <li><a href="Home.html">🏠 Home</a></li>
+      <li><a href="About.html">👤 About</a></li>
+      <li><a href="Skils.html">🧰 Skills</a></li>
+      <li><a href="Project.html">📁 Projects</a></li>
+      <li><a href="Contact.html" class="active">💬 Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="contact-section">
+    <h1>Contact Me</h1>
+    <p>Have any questions or want to work together? Let’s get in touch!</p>
+
+    <h2>Send Me a Message</h2>
+
+    <!-- Correct Form -->
+    <form class="contact-form" action="contact" method="POST">
+
+      <div class="form-group">
+        <input type="text" name="name" placeholder="Your Name" required />
+      </div>
+
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Your Email" required />
+      </div>
+
+      <div class="form-group">
+        <input type="text" name="subject" placeholder="Subject" required />
+      </div>
+
+      <div class="form-group">
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup">
+    <div class="popup-box">
+      <div class="tick">✔<br>sucessfully send</div>
+      <p>Message Sent Successfully!</p>
+      <button class="ok-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const form = document.querySelector(".contact-form");
+
+    form.addEventListener("submit", function (e) {
+
+      // Show popup instantly
+      document.getElementById("popup").style.display = "flex";
+
+      // Allow backend submit after slight delay
+      setTimeout(() => {
+        form.submit();
+      }, 500);
+
+      // Prevent double submission loop
+      e.preventDefault();
+    });
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

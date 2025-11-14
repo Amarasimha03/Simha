@@ -1,0 +1,184 @@
+/* === Base Setup === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0b0f2a, #141a36, #0d1023);
+  color: #fff;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 5px 0 15px rgba(0, 255, 255, 0.1);
+}
+
+/* === Animated Logo === */
+.logo-container {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  margin: 20px 0 40px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  display: inline-block;
+  white-space: nowrap;
+  animation: moveLogoRight 6s linear infinite;
+}
+
+.logo span {
+  background: linear-gradient(90deg, #ff0054, #ff5400, #ffbd00, #00bbf9, #9b5de5, #ff0054);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: scrollLeftToRight 3s linear infinite;
+}
+
+.l1 { animation-delay: 0s; }
+.l2 { animation-delay: 0.15s; }
+.l3 { animation-delay: 0.3s; }
+.l4 { animation-delay: 0.45s; }
+.l5 { animation-delay: 0.6s; }
+
+@keyframes scrollLeftToRight {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes moveLogoRight {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* === Sidebar Menu === */
+.menu {
+  list-style: none;
+  width: 100%;
+}
+
+.menu li {
+  margin: 15px 0;
+}
+
+.menu a {
+  color: #bbb;
+  text-decoration: none;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  color: #fff;
+  box-shadow: 0 0 15px #00ffff, 0 0 25px #ff007f;
+}
+
+/* === Contact Section === */
+.contact-section {
+  flex: 1;
+  padding: 60px 80px;
+  margin-left: 240px;
+}
+
+.contact-section h1 {
+  font-size: 2.5rem;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff;
+}
+
+.contact-section p {
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  padding: 40px;
+  border-radius: 14px;
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  outline: none;
+}
+
+.btn {
+  padding: 12px 35px;
+  background: linear-gradient(90deg, #00ffff, #ff007f);
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* === Popup === */
+#popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background: white;
+  width: 350px;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tick {
+  font-size: 50px;
+  color: #1fa31f;
+  font-weight: bold;
+}
+
+.ok-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #4CAF50;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
